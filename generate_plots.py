@@ -17,6 +17,7 @@ import matplotlib.pyplot as plt
 # and timestamps arrays with the same parameters as in the notebook.
 # Use NumPy-style docstring with Parameters and Returns sections.
 
+
 def generate_data(seed):
     """Generate synthetic temperature sensor readings.
 
@@ -45,6 +46,7 @@ def generate_data(seed):
 # the scatter plot from the notebook onto the given Axes object.
 # NumPy-style docstring. Modifies ax in place, returns None.
 
+
 def plot_scatter(sensor_a, sensor_b, timestamps, ax):
     """Draw a scatter plot of sensor readings vs time on the given Axes.
 
@@ -63,17 +65,18 @@ def plot_scatter(sensor_a, sensor_b, timestamps, ax):
     -------
     None
     """
-    ax.scatter(timestamps, sensor_a, color='blue', alpha=0.6, label='Sensor A')
-    ax.scatter(timestamps, sensor_b, color='orange', alpha=0.6, label='Sensor B')
-    ax.set_xlabel('Time (s)')
-    ax.set_ylabel('Temperature (°C)')
-    ax.set_title('Sensor Readings vs Time')
+    ax.scatter(timestamps, sensor_a, color="blue", alpha=0.6, label="Sensor A")
+    ax.scatter(timestamps, sensor_b, color="orange", alpha=0.6, label="Sensor B")
+    ax.set_xlabel("Time (s)")
+    ax.set_ylabel("Temperature (°C)")
+    ax.set_title("Sensor Readings vs Time")
     ax.legend()
 
 
 # Create plot_histogram(sensor_a, sensor_b, ax) that draws an overlaid
 # histogram of both sensors onto the given Axes object.
 # NumPy-style docstring. Modifies ax in place, returns None.
+
 
 def plot_histogram(sensor_a, sensor_b, ax):
     """Draw overlaid histograms of sensor temperature distributions.
@@ -91,21 +94,30 @@ def plot_histogram(sensor_a, sensor_b, ax):
     -------
     None
     """
-    ax.hist(sensor_a, bins=30, alpha=0.5, color='blue', label='Sensor A')
-    ax.hist(sensor_b, bins=30, alpha=0.5, color='orange', label='Sensor B')
-    ax.axvline(sensor_a.mean(), color='blue', linestyle='--',
-               label=f'Mean A = {sensor_a.mean():.1f}°C')
-    ax.axvline(sensor_b.mean(), color='orange', linestyle='--',
-               label=f'Mean B = {sensor_b.mean():.1f}°C')
-    ax.set_xlabel('Temperature (°C)')
-    ax.set_ylabel('Count')
-    ax.set_title('Temperature Distribution by Sensor')
+    ax.hist(sensor_a, bins=30, alpha=0.5, color="blue", label="Sensor A")
+    ax.hist(sensor_b, bins=30, alpha=0.5, color="orange", label="Sensor B")
+    ax.axvline(
+        sensor_a.mean(),
+        color="blue",
+        linestyle="--",
+        label=f"Mean A = {sensor_a.mean():.1f}°C",
+    )
+    ax.axvline(
+        sensor_b.mean(),
+        color="orange",
+        linestyle="--",
+        label=f"Mean B = {sensor_b.mean():.1f}°C",
+    )
+    ax.set_xlabel("Temperature (°C)")
+    ax.set_ylabel("Count")
+    ax.set_title("Temperature Distribution by Sensor")
     ax.legend()
 
 
 # Create plot_boxplot(sensor_a, sensor_b, ax) that draws a side-by-side
 # box plot of both sensors onto the given Axes object.
 # NumPy-style docstring. Modifies ax in place, returns None.
+
 
 def plot_boxplot(sensor_a, sensor_b, ax):
     """Draw a side-by-side box plot comparing sensor distributions.
@@ -123,19 +135,24 @@ def plot_boxplot(sensor_a, sensor_b, ax):
     -------
     None
     """
-    ax.boxplot([sensor_a, sensor_b], labels=['Sensor A', 'Sensor B'])
+    ax.boxplot([sensor_a, sensor_b], labels=["Sensor A", "Sensor B"])
     overall_mean = np.concatenate([sensor_a, sensor_b]).mean()
-    ax.axhline(overall_mean, color='red', linestyle='--',
-               label=f'Overall Mean = {overall_mean:.1f}°C')
-    ax.set_xlabel('Sensor')
-    ax.set_ylabel('Temperature (°C)')
-    ax.set_title('Sensor Temperature Distributions')
+    ax.axhline(
+        overall_mean,
+        color="red",
+        linestyle="--",
+        label=f"Overall Mean = {overall_mean:.1f}°C",
+    )
+    ax.set_xlabel("Sensor")
+    ax.set_ylabel("Temperature (°C)")
+    ax.set_title("Sensor Temperature Distributions")
     ax.legend()
 
 
 # Create main() that generates data, creates a 1x3 subplot figure,
 # calls each plot function, adjusts layout, and saves as sensor_analysis.png
 # at 150 DPI with tight bounding box.
+
 
 def main():
     """Generate sensor data and save a 1x3 subplot figure as a PNG.
@@ -149,17 +166,17 @@ def main():
     """
     sensor_a, sensor_b, timestamps = generate_data(seed=1234)  # ← your seed
 
-    fig, axes = plt.subplots(1, 3, figsize=(15, 5))
+    fig, axes = plt.subplots(2, 2, figsize=(15, 5))
 
     plot_scatter(sensor_a, sensor_b, timestamps, axes[0])
     plot_histogram(sensor_a, sensor_b, axes[1])
     plot_boxplot(sensor_a, sensor_b, axes[2])
 
     plt.tight_layout()
-    plt.savefig('sensor_analysis.png', dpi=150, bbox_inches='tight')
+    plt.savefig("sensor_analysis.png", dpi=150, bbox_inches="tight")
     print("Saved sensor_analysis.png")
     plt.show()
 
 
-if __name__ == '__main__':
+if __name__ == "__main__":
     main()
