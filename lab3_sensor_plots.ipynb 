@@ -1,0 +1,41 @@
+import numpy as np
+import matplotlib.pyplot as plt
+
+rng = np.random.default_rng(seed=7311)  
+
+sensor_a = rng.normal(loc=25.0, scale=3.0, size=200)
+sensor_b = rng.normal(loc=27.0, scale=4.5, size=200)
+timestamps = rng.uniform(low=0.0, high=10.0, size=200)
+
+fig, ax = plt.subplots()
+ax.scatter(timestamps, sensor_a, color='blue', alpha=0.6, label='Sensor A')
+ax.scatter(timestamps, sensor_b, color='orange', alpha=0.6, label='Sensor B')
+ax.set_xlabel('Time (s)')
+ax.set_ylabel('Temperature (°C)')
+ax.set_title('Sensor Readings vs Time')
+ax.legend()
+plt.tight_layout()
+plt.show()
+
+fig, ax = plt.subplots()
+ax.hist(sensor_a, bins=30, alpha=0.5, color='blue', label='Sensor A')
+ax.hist(sensor_b, bins=30, alpha=0.5, color='orange', label='Sensor B')
+ax.axvline(sensor_a.mean(), color='blue', linestyle='--', label=f'Mean A = {sensor_a.mean():.1f}°C')
+ax.axvline(sensor_b.mean(), color='orange', linestyle='--', label=f'Mean B = {sensor_b.mean():.1f}°C')
+ax.set_xlabel('Temperature (°C)')
+ax.set_ylabel('Count')
+ax.set_title('Temperature Distribution by Sensor')
+ax.legend()
+plt.tight_layout()
+plt.show()
+
+fig, ax = plt.subplots()
+ax.boxplot([sensor_a, sensor_b], labels=['Sensor A', 'Sensor B'])
+overall_mean = np.concatenate([sensor_a, sensor_b]).mean()
+ax.axhline(overall_mean, color='red', linestyle='--', label=f'Overall Mean = {overall_mean:.1f}°C')
+ax.set_xlabel('Sensor')
+ax.set_ylabel('Temperature (°C)')
+ax.set_title('Sensor Temperature Distributions')
+ax.legend()
+plt.tight_layout()
+plt.show()
